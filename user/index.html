@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CiviCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="cc-overlay" id="cc-overlay"></div>
+<div class="cc-topbar">
+  <button data-menu-toggle class="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-100 text-gray-600">
+    <i class="fas fa-bars"></i>
+  </button>
+  <span class="font-bold text-emerald-600" style="font-family:var(--font-main)">Dashboard</span>
+  <div class="w-10"></div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="cc-sidebar" id="cc-sidebar">
+  <div class="cc-sidebar-brand"><h1>CiviCare</h1><p>SMART CITY</p></div>
+  <div class="cc-sidebar-user">
+    <div class="cc-avatar" data-user-initial>U</div>
+    <div class="min-w-0">
+      <p class="font-semibold text-sm text-white truncate" data-user-name>User</p>
+      <p class="text-xs opacity-60 text-white">Warga</p>
+    </div>
+  </div>
+  <nav class="cc-sidebar-nav">
+    <a href="../index.html"      class="cc-nav-link"><i class="fas fa-home cc-nav-icon"></i><span>Home</span></a>
+    <a href="index.html"         class="cc-nav-link active"><i class="fas fa-tachometer-alt cc-nav-icon"></i><span>Dashboard</span></a>
+    <a href="buat-laporan.html"  class="cc-nav-link"><i class="fas fa-plus-circle cc-nav-icon"></i><span>Buat Laporan</span></a>
+    <a href="laporan-saya.html"  class="cc-nav-link"><i class="fas fa-file-alt cc-nav-icon"></i><span>Laporan Saya</span></a>
+    <a href="aktivitas.html"     class="cc-nav-link"><i class="fas fa-chart-line cc-nav-icon"></i><span>Aktivitas</span></a>
+    <a href="peta-pengaduan.html"class="cc-nav-link"><i class="fas fa-map-marker-alt cc-nav-icon"></i><span>Peta Pengaduan</span></a>
+    <a href="notifikasi.html"    class="cc-nav-link"><i class="fas fa-bell cc-nav-icon"></i><span>Notifikasi</span></a>
+    <a href="profil.html"        class="cc-nav-link"><i class="fas fa-user cc-nav-icon"></i><span>Profil</span></a>
+  </nav>
+  <div class="cc-sidebar-footer">
+    <button onclick="logout()" class="cc-logout-btn"><i class="fas fa-sign-out-alt"></i><span>Keluar</span></button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="cc-main">
+  <div class="cc-content">
+
+    <!-- Welcome Header -->
+    <div class="cc-page-header flex items-center justify-between flex-wrap gap-4">
+      <div>
+        <h1>Selamat datang, <span class="text-emerald-600" data-user-name>User</span> 👋</h1>
+        <p>Berikut ringkasan laporan dan aktivitasmu</p>
+      </div>
+      <a href="buat-laporan.html" class="cc-btn cc-btn-primary">
+        <i class="fas fa-plus-circle"></i> Laporan Baru
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8 stagger-children">
+      <div class="cc-stat-card">
+        <div class="cc-stat-icon bg-emerald-100">
+          <i class="fas fa-file-alt text-emerald-600"></i>
+        </div>
+        <div>
+          <p class="cc-stat-label">Total Laporan</p>
+          <p class="cc-stat-value text-emerald-600" id="total-reports">0</p>
+        </div>
+      </div>
+      <div class="cc-stat-card">
+        <div class="cc-stat-icon bg-amber-100">
+          <i class="fas fa-clock text-amber-600"></i>
+        </div>
+        <div>
+          <p class="cc-stat-label">Diproses</p>
+          <p class="cc-stat-value text-amber-600" id="stat-processing">0</p>
+        </div>
+      </div>
+      <div class="cc-stat-card">
+        <div class="cc-stat-icon bg-green-100">
+          <i class="fas fa-check-circle text-green-600"></i>
+        </div>
+        <div>
+          <p class="cc-stat-label">Selesai</p>
+          <p class="cc-stat-value text-green-600" id="stat-done">0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <h3 class="font-bold mb-4" style="font-family:var(--font-main)">Aksi Cepat</h3>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 stagger-children">
+      <a href="buat-laporan.html" class="cc-quick-card">
+        <div class="cc-quick-card-icon bg-emerald-100 text-emerald-600"><i class="fas fa-plus-circle"></i></div>
+        <p>Laporan Baru</p>
+      </a>
+      <a href="peta-pengaduan.html" class="cc-quick-card">
+        <div class="cc-quick-card-icon bg-blue-100 text-blue-600"><i class="fas fa-map-marked-alt"></i></div>
+        <p>Peta Pengaduan</p>
+      </a>
+      <a href="aktivitas.html" class="cc-quick-card">
+        <div class="cc-quick-card-icon bg-purple-100 text-purple-600"><i class="fas fa-chart-line"></i></div>
+        <p>Aktivitas</p>
+      </a>
+      <a href="notifikasi.html" class="cc-quick-card">
+        <div class="cc-quick-card-icon bg-orange-100 text-orange-600"><i class="fas fa-bell"></i></div>
+        <p>Notifikasi</p>
+      </a>
+    </div>
+
+    <!-- Recent Reports -->
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-bold" style="font-family:var(--font-main)">Laporan Terbaru</h3>
+      <a href="laporan-saya.html" class="text-sm text-emerald-600 hover:underline font-medium">Lihat semua</a>
+    </div>
+
+    <div id="reports-container">
+      <div class="cc-card">
+        <div class="cc-card-body py-16 text-center">
+          <div class="text-5xl mb-4">📋</div>
+          <p class="font-semibold text-gray-500">Belum ada laporan</p>
+          <p class="text-sm text-gray-400 mt-1 mb-5">Buat laporan pertamamu sekarang!</p>
+          <a href="buat-laporan.html" class="cc-btn cc-btn-primary cc-btn-sm">
+            <i class="fas fa-plus-circle"></i> Buat Laporan
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="cc-toast-container"></div>
+<script src="../js/ui.js"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/report.js"></script>
+<script>
+  async function loadDashboard() {
+    const userId = localStorage.getItem('userId');
+
+    try {
+      let reports = [];
+
+      // Supabase
+      const sbReady = window.CC && window.CC.getUserStats &&
+        typeof SUPABASE_URL !== 'undefined' && !SUPABASE_URL.includes('YOUR_PROJECT');
+
+      if (sbReady && userId) {
+        const stats = await CC.getUserStats(userId);
+        document.getElementById('total-reports').textContent = stats.total;
+        document.getElementById('stat-processing').textContent = stats.process;
+        document.getElementById('stat-done').textContent = stats.done;
+
+        reports = await CC.getUserReports(userId);
+      } else {
+        // localStorage fallback
+        reports = JSON.parse(localStorage.getItem('reports') || '[]');
+        const total   = reports.length;
+        const process = reports.filter(r => r.status === 'process').length;
+        const done    = reports.filter(r => r.status === 'done').length;
+        document.getElementById('total-reports').textContent = total;
+        document.getElementById('stat-processing').textContent = process;
+        document.getElementById('stat-done').textContent = done;
+      }
+
+      if (reports.length > 0) renderReports(reports.slice(0, 5));
+
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  function renderReports(reports) {
+    const container = document.getElementById('reports-container');
+    container.innerHTML = reports.map(r => `
+      <div class="cc-report-item mb-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-lg shrink-0">
+          ${categoryIcon(r.kategori)}
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-semibold text-sm truncate" style="font-family:var(--font-main)">${r.judul}</p>
+            ${CC.statusBadge ? CC.statusBadge(r.status) : ''}
+          </div>
+          <p class="text-xs text-gray-400 mt-0.5">${CC.timeAgo ? CC.timeAgo(r.created_at) : r.created_at}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function categoryIcon(kat) {
+    const map = {'street-lighting':'💡','waste':'🗑️','water':'🚰','roads':'🛣️','safety':'🛡️','parks':'🌳'};
+    return map[kat] || '📋';
+  }
+
+  loadDashboard();
+
+  // Realtime update jika Supabase aktif
+  const sbReady = window.CC && window.CC.subscribeReports &&
+    typeof SUPABASE_URL !== 'undefined' && !SUPABASE_URL.includes('YOUR_PROJECT');
+  if (sbReady) {
+    CC.subscribeReports(localStorage.getItem('userId'), () => loadDashboard());
+  }
+</script>
+</body>
+</html>

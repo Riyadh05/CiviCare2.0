@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CiviCare — Smart City Complaint System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- Overlay -->
+<div id="sidebar-overlay" class="cc-overlay" onclick="togglePublicSidebar()"></div>
+
+<!-- PUBLIC SIDEBAR -->
+<div id="public-sidebar" class="cc-public-sidebar">
+  <div class="p-6">
+    <div class="flex justify-between items-center mb-8">
+      <div>
+        <h1 class="text-2xl font-bold text-emerald-600" style="font-family:var(--font-main)">CiviCare</h1>
+        <p class="text-xs tracking-widest text-gray-400" style="font-family:var(--font-main)">SMART CITY</p>
+      </div>
+      <button onclick="togglePublicSidebar()" class="w-9 h-9 flex items-center justify-center rounded-xl bg-gray-100 hover:bg-gray-200 transition text-gray-500">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="cc-public-sidebar-nav space-y-1">
+      <a href="index.html" onclick="togglePublicSidebar()"><i class="fas fa-home w-5 text-emerald-500"></i><span>Home</span></a>
+      <a href="user/peta-pengaduan.html" onclick="togglePublicSidebar()"><i class="fas fa-map-marker-alt w-5 text-emerald-500"></i><span>Peta Pengaduan</span></a>
+      <div onclick="checkLoginBeforeReport(); togglePublicSidebar()"><i class="fas fa-plus-circle w-5 text-emerald-500"></i><span>Buat Laporan</span></div>
+      <a href="#" onclick="togglePublicSidebar()"><i class="fas fa-newspaper w-5 text-emerald-500"></i><span>Berita & Info</span></a>
+      <a href="#" onclick="togglePublicSidebar()"><i class="fas fa-info-circle w-5 text-emerald-500"></i><span>Tentang Kami</span></a>
+    </nav>
+    <div class="mt-8 pt-6 border-t border-gray-100">
+      <button onclick="goToDashboard(); togglePublicSidebar()"
+        class="cc-btn cc-btn-primary w-full">
+        <i class="fas fa-tachometer-alt"></i> Buka Dashboard
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="cc-header">
+  <div class="cc-header-inner">
+    <div class="flex items-center gap-4">
+      <button onclick="togglePublicSidebar()" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/10 transition text-white text-xl">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight" style="font-family:var(--font-main)">CiviCare</h1>
+        <p class="text-[10px] tracking-widest -mt-1 opacity-70" style="font-family:var(--font-main)">SMART CITY SYSTEM</p>
+      </div>
+    </div>
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
+      <a href="#" class="hover:text-emerald-200 transition">Layanan</a>
+      <a href="#" class="hover:text-emerald-200 transition">Data Kota</a>
+      <a href="#how-it-works" class="hover:text-emerald-200 transition">Cara Kerja</a>
+      <a href="#" class="hover:text-emerald-200 transition">FAQ</a>
+    </nav>
+    <button onclick="checkLoginBeforeReport()"
+      class="cc-btn cc-btn-sm bg-white text-emerald-700 hover:bg-emerald-50 font-semibold hidden sm:flex">
+      <i class="fas fa-plus-circle"></i> Buat Laporan
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="cc-hero text-white py-20 md:py-28 relative">
+  <div class="cc-hero-pattern"></div>
+  <div class="max-w-screen-xl mx-auto px-6 relative z-10">
+    <div class="grid md:grid-cols-2 gap-14 items-center">
+      <div class="animate-fade-up">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full text-sm mb-6 border border-white/20">
+          <span class="cc-live-dot"></span>
+          <span>Platform Resmi Smart City Jakarta</span>
+        </div>
+        <h1 class="text-5xl md:text-6xl font-extrabold leading-[1.08] mb-6" style="font-family:var(--font-main); letter-spacing:-.03em">
+          Kota Lebih Cerdas Dimulai dari<br>
+          <span class="text-emerald-300">Suara Kamu.</span>
+        </h1>
+        <p class="text-xl text-emerald-100 leading-relaxed mb-10 max-w-xl">
+          CiviCare menghubungkan warga langsung dengan pihak berwenang kota. Laporkan masalah, pantau progres, dan saksikan komunitasmu berkembang — secara real-time.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <button onclick="checkLoginBeforeReport()"
+            class="cc-btn cc-btn-lg bg-white text-emerald-700 hover:bg-emerald-50 font-bold">
+            <i class="fas fa-plus-circle"></i> Buat Laporan
+          </button>
+          <button onclick="window.location.href='user/peta-pengaduan.html'"
+            class="cc-btn cc-btn-lg border border-white/40 text-white hover:bg-white/10">
+            <i class="fas fa-map-marker-alt"></i> Peta Pengaduan
+          </button>
+        </div>
+      </div>
+
+      <!-- Live City Pulse Card -->
+      <div class="animate-fade-up" style="animation-delay:.15s">
+        <div class="bg-white rounded-3xl p-7 shadow-2xl text-gray-900">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-2">
+              <span class="cc-live-dot" style="background:#10b981"></span>
+              <h3 class="font-bold text-lg" style="font-family:var(--font-main)">LIVE CITY PULSE</h3>
+            </div>
+            <span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-3 py-1 rounded-full">Hari Ini</span>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-5">
+              <p class="text-xs text-gray-500 font-medium mb-1">Total Laporan</p>
+              <p class="text-4xl font-extrabold text-emerald-600" id="stat-total" style="font-family:var(--font-main)">3</p>
+            </div>
+            <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-5">
+              <p class="text-xs text-gray-500 font-medium mb-1">Selesai</p>
+              <p class="text-4xl font-extrabold text-green-600" id="stat-resolved" style="font-family:var(--font-main)">1</p>
+            </div>
+            <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-5">
+              <p class="text-xs text-gray-500 font-medium mb-1">Diproses</p>
+              <p class="text-4xl font-extrabold text-blue-600" id="stat-process" style="font-family:var(--font-main)">1</p>
+            </div>
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-5">
+              <p class="text-xs text-gray-500 font-medium mb-1">Tingkat Selesai</p>
+              <p class="text-4xl font-extrabold text-amber-600" id="stat-rate" style="font-family:var(--font-main)">33%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH BAR -->
+<div class="max-w-screen-xl mx-auto px-6 -mt-6 relative z-10">
+  <div class="bg-white rounded-2xl shadow-xl flex items-center p-2 gap-2 border border-gray-100">
+    <i class="fas fa-search text-gray-400 ml-4 text-lg"></i>
+    <input type="text" placeholder="Cari laporan atau layanan kota..."
+      class="flex-1 ml-2 outline-none text-base py-3" style="font-family:var(--font-body)">
+    <button class="cc-btn cc-btn-primary px-7">Cari</button>
+  </div>
+</div>
+
+<!-- QUICK SERVICES -->
+<div class="max-w-screen-xl mx-auto px-6 py-16">
+  <div class="flex items-center justify-between mb-8">
+    <h2 class="text-2xl font-bold" style="font-family:var(--font-main)">Layanan Cepat</h2>
+    <a href="#" class="text-sm text-emerald-600 font-medium hover:underline">Lihat semua</a>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-5 stagger-children">
+    <div onclick="checkLoginBeforeReport()" class="cc-quick-card">
+      <div class="cc-quick-card-icon bg-emerald-100 text-emerald-600"><i class="fas fa-bullhorn"></i></div>
+      <p>Buat Laporan</p>
+    </div>
+    <a href="user/aktivitas.html" class="cc-quick-card">
+      <div class="cc-quick-card-icon bg-blue-100 text-blue-600"><i class="fas fa-chart-line"></i></div>
+      <p>Aktivitas Saya</p>
+    </a>
+    <div onclick="window.location.href='user/peta-pengaduan.html'" class="cc-quick-card">
+      <div class="cc-quick-card-icon bg-purple-100 text-purple-600"><i class="fas fa-map-marked-alt"></i></div>
+      <p>Peta Pengaduan</p>
+    </div>
+    <div onclick="window.location.href='login.html'" class="cc-quick-card">
+      <div class="cc-quick-card-icon bg-orange-100 text-orange-600"><i class="fas fa-user-circle"></i></div>
+      <p>Akun Saya</p>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="max-w-screen-xl mx-auto px-6 pb-16">
+  <h2 class="text-2xl font-bold mb-6" style="font-family:var(--font-main)">Kategori Laporan</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 stagger-children">
+    <div class="cc-cat-card animate-fade-up">
+      <span class="text-3xl">💡</span>
+      <div><p class="font-semibold" style="font-family:var(--font-main)">Penerangan Jalan</p><p class="text-sm text-gray-400">0 laporan</p></div>
+    </div>
+    <div class="cc-cat-card animate-fade-up">
+      <span class="text-3xl">🗑️</span>
+      <div><p class="font-semibold" style="font-family:var(--font-main)">Sampah & Kebersihan</p><p class="text-sm text-gray-400">0 laporan</p></div>
+    </div>
+    <div class="cc-cat-card animate-fade-up">
+      <span class="text-3xl">🚰</span>
+      <div><p class="font-semibold" style="font-family:var(--font-main)">Air & Drainase</p><p class="text-sm text-gray-400">0 laporan</p></div>
+    </div>
+    <div class="cc-cat-card animate-fade-up">
+      <span class="text-3xl">🛣️</span>
+      <div><p class="font-semibold" style="font-family:var(--font-main)">Jalan & Infrastruktur</p><p class="text-sm text-gray-400">0 laporan</p></div>
+    </div>
+    <div class="cc-cat-card animate-fade-up">
+      <span class="text-3xl">🛡️</span>
+      <div><p class="font-semibold" style="font-family:var(--font-main)">Keamanan Publik</p><p class="text-sm text-gray-400">0 laporan</p></div>
+    </div>
+    <div class="cc-cat-card animate-fade-up">
+      <span class="text-3xl">🌳</span>
+      <div><p class="font-semibold" style="font-family:var(--font-main)">Taman & Lingkungan</p><p class="text-sm text-gray-400">0 laporan</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BANNER -->
+<div class="bg-gradient-to-r from-emerald-600 to-teal-600 py-16">
+  <div class="max-w-screen-xl mx-auto px-6 text-center text-white mb-10">
+    <p class="text-sm font-semibold opacity-75 tracking-widest mb-2" style="font-family:var(--font-main)">DAMPAK NYATA</p>
+    <h2 class="text-4xl font-extrabold" style="font-family:var(--font-main)">Membangun kota yang lebih baik, bersama.</h2>
+    <p class="mt-3 opacity-80">Setiap laporan berkontribusi menjadikan Jakarta lebih cerdas dan responsif.</p>
+  </div>
+  <div class="max-w-screen-xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center text-white border border-white/20">
+      <p class="text-5xl font-extrabold" style="font-family:var(--font-main)">3</p>
+      <p class="text-sm mt-2 opacity-80">Total Laporan</p>
+    </div>
+    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center text-white border border-white/20">
+      <p class="text-5xl font-extrabold" style="font-family:var(--font-main)">1</p>
+      <p class="text-sm mt-2 opacity-80">Selesai</p>
+    </div>
+    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center text-white border border-white/20">
+      <p class="text-5xl font-extrabold" style="font-family:var(--font-main)">1</p>
+      <p class="text-sm mt-2 opacity-80">Diproses</p>
+    </div>
+    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center text-white border border-white/20">
+      <p class="text-5xl font-extrabold" style="font-family:var(--font-main)">33%</p>
+      <p class="text-sm mt-2 opacity-80">Tingkat Penyelesaian</p>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="how-it-works" class="max-w-screen-xl mx-auto px-6 py-20">
+  <div class="text-center mb-14">
+    <p class="text-emerald-600 text-sm font-semibold tracking-widest mb-2" style="font-family:var(--font-main)">CARA KERJA</p>
+    <h2 class="text-4xl font-extrabold" style="font-family:var(--font-main)">Cara CiviCare Bekerja</h2>
+  </div>
+  <div class="grid md:grid-cols-3 gap-10 stagger-children">
+    <div class="text-center animate-fade-up">
+      <div class="w-20 h-20 mx-auto bg-emerald-100 rounded-3xl flex items-center justify-center text-4xl mb-6">📝</div>
+      <h4 class="font-bold text-lg mb-2" style="font-family:var(--font-main)">1. Buat Laporan</h4>
+      <p class="text-gray-500 leading-relaxed">Deskripsikan masalah, lampirkan foto, dan tandai lokasi di peta.</p>
+    </div>
+    <div class="text-center animate-fade-up">
+      <div class="w-20 h-20 mx-auto bg-blue-100 rounded-3xl flex items-center justify-center text-4xl mb-6">📡</div>
+      <h4 class="font-bold text-lg mb-2" style="font-family:var(--font-main)">2. Pantau Real-time</h4>
+      <p class="text-gray-500 leading-relaxed">Lihat laporan bergerak dari pending → diproses → selesai.</p>
+    </div>
+    <div class="text-center animate-fade-up">
+      <div class="w-20 h-20 mx-auto bg-purple-100 rounded-3xl flex items-center justify-center text-4xl mb-6">🔔</div>
+      <h4 class="font-bold text-lg mb-2" style="font-family:var(--font-main)">3. Terima Notifikasi</h4>
+      <p class="text-gray-500 leading-relaxed">Dapat update instan saat masalah ditangani atau diselesaikan.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white py-16">
+  <div class="max-w-screen-xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-12 pb-12 border-b border-gray-800">
+      <div>
+        <h1 class="text-2xl font-bold mb-3" style="font-family:var(--font-main)">CiviCare</h1>
+        <p class="text-gray-400 text-sm leading-relaxed">Platform pengaduan publik resmi yang menghubungkan warga dengan pemerintah kota untuk Jakarta yang lebih cerdas dan responsif.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4 text-sm tracking-wider" style="font-family:var(--font-main)">PLATFORM</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#" class="hover:text-emerald-400 transition">Buat Laporan</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition">Aktivitas Saya</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition">Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4 text-sm tracking-wider" style="font-family:var(--font-main)">KONTAK</h4>
+        <p class="text-sm text-gray-400">Hotline: <span class="text-white">112 (24/7)</span></p>
+        <p class="text-sm text-gray-400 mt-1">support@civicare.id</p>
+        <p class="text-sm text-gray-400 mt-1">Jakarta, Indonesia</p>
+      </div>
+    </div>
+    <div class="text-center text-xs text-gray-600 mt-8">
+      © 2026 CiviCare Smart City System. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- Toast container -->
+<div id="cc-toast-container"></div>
+
+<script src="js/ui.js"></script>
+</body>
+</html>

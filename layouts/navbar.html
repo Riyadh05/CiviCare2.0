@@ -1,0 +1,60 @@
+<nav class="bg-white shadow-md fixed w-full z-50 border-b">
+  <div class="max-w-screen-2xl mx-auto px-8 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <h1 class="text-3xl font-bold text-teal-600">CiviCare</h1>
+      <span class="text-sm text-gray-500">Smart City</span>
+    </div>
+    
+    <div class="flex items-center gap-6">
+      <div class="relative cursor-pointer">
+        <i class="fas fa-bell text-2xl text-gray-600 hover:text-teal-600"></i>
+        <span id="notif-count" class="absolute -top-1 -right-2 bg-red-500 text-white text-xs rounded-full px-2 py-0.5">3</span>
+      </div>
+      
+      <div class="flex items-center gap-3">
+        <img src="../assets/img/default-avatar.png" alt="Avatar" class="w-10 h-10 rounded-full object-cover border">
+        <div>
+          <p id="user-name" class="font-semibold text-sm"></p>
+          <p id="user-role" class="text-xs text-gray-500"></p>
+        </div>
+      </div>
+      
+      <a href="../logout.html" class="text-red-500 hover:text-red-700 text-xl">
+        <i class="fas fa-sign-out-alt"></i>
+      </a>
+    </div>
+  </div>
+</nav>
+<nav class="bg-white dark:bg-gray-900 shadow-md fixed w-full z-50 border-b dark:border-gray-700">
+  <div class="max-w-screen-2xl mx-auto px-8 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <h1 class="text-3xl font-bold text-teal-600 dark:text-teal-400">CiviCare</h1>
+      <span class="text-sm text-gray-500 dark:text-gray-400">Smart City</span>
+    </div>
+    
+    <div class="flex items-center gap-6">
+      <!-- Notifikasi -->
+      <div onclick="showNotifications()" class="relative cursor-pointer">
+        <i class="fas fa-bell text-2xl text-gray-600 dark:text-gray-300 hover:text-teal-600"></i>
+        <span id="notif-count" class="absolute -top-1 -right-2 bg-red-500 text-white text-xs rounded-full px-2 py-0.5">3</span>
+      </div>
+
+      <!-- Dark Mode Toggle -->
+      <button onclick="toggleDarkMode()" class="text-xl text-gray-600 dark:text-gray-300 hover:text-teal-600">
+        <i id="theme-icon" class="fas fa-moon"></i>
+      </button>
+
+      <div class="flex items-center gap-3">
+        <img src="../assets/img/default-avatar.png" alt="Avatar" class="w-10 h-10 rounded-full object-cover border">
+        <div>
+          <p id="user-name" class="font-semibold text-sm dark:text-white"></p>
+          <p id="user-role" class="text-xs text-gray-500 dark:text-gray-400"></p>
+        </div>
+      </div>
+      
+      <a href="../logout.html" class="text-red-500 hover:text-red-700 text-xl">
+        <i class="fas fa-sign-out-alt"></i>
+      </a>
+    </div>
+  </div>
+</nav>

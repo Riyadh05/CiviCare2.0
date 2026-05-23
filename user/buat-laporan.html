@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Laporan — CiviCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- Overlay mobile -->
+<div class="cc-overlay" id="cc-overlay"></div>
+
+<!-- TOPBAR mobile -->
+<div class="cc-topbar">
+  <button data-menu-toggle class="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-100 text-gray-600">
+    <i class="fas fa-bars"></i>
+  </button>
+  <span class="font-bold text-emerald-600" style="font-family:var(--font-main)">Buat Laporan</span>
+  <div class="w-10"></div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="cc-sidebar" id="cc-sidebar">
+  <div class="cc-sidebar-brand">
+    <h1>CiviCare</h1><p>SMART CITY</p>
+  </div>
+  <div class="cc-sidebar-user">
+    <div class="cc-avatar" data-user-initial>U</div>
+    <div class="min-w-0">
+      <p class="font-semibold text-sm text-white truncate" data-user-name>User</p>
+      <p class="text-xs opacity-60 text-white" style="font-family:var(--font-main)">Warga</p>
+    </div>
+  </div>
+  <nav class="cc-sidebar-nav">
+    <a href="../index.html"      class="cc-nav-link"><i class="fas fa-home cc-nav-icon"></i><span>Home</span></a>
+    <a href="index.html"         class="cc-nav-link"><i class="fas fa-tachometer-alt cc-nav-icon"></i><span>Dashboard</span></a>
+    <a href="buat-laporan.html"  class="cc-nav-link active"><i class="fas fa-plus-circle cc-nav-icon"></i><span>Buat Laporan</span></a>
+    <a href="laporan-saya.html"  class="cc-nav-link"><i class="fas fa-file-alt cc-nav-icon"></i><span>Laporan Saya</span></a>
+    <a href="aktivitas.html"     class="cc-nav-link"><i class="fas fa-chart-line cc-nav-icon"></i><span>Aktivitas</span></a>
+    <a href="peta-pengaduan.html"class="cc-nav-link"><i class="fas fa-map-marker-alt cc-nav-icon"></i><span>Peta Pengaduan</span></a>
+    <a href="notifikasi.html"    class="cc-nav-link"><i class="fas fa-bell cc-nav-icon"></i><span>Notifikasi</span></a>
+    <a href="profil.html"        class="cc-nav-link"><i class="fas fa-user cc-nav-icon"></i><span>Profil</span></a>
+  </nav>
+  <div class="cc-sidebar-footer">
+    <button onclick="logout()" class="cc-logout-btn"><i class="fas fa-sign-out-alt"></i><span>Keluar</span></button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="cc-main">
+  <div class="cc-content max-w-3xl">
+
+    <!-- Page Header -->
+    <div class="cc-page-header">
+      <h1>Buat Laporan Baru</h1>
+      <p>Laporkan masalah di lingkunganmu dengan cepat dan mudah</p>
+    </div>
+
+    <!-- Progress Steps -->
+    <div class="flex items-center gap-3 mb-8 animate-fade-up">
+      <div class="flex items-center gap-2 text-emerald-600 font-semibold text-sm" style="font-family:var(--font-main)">
+        <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">1</div>
+        <span class="hidden sm:inline">Detail</span>
+      </div>
+      <div class="flex-1 h-0.5 bg-gray-200 rounded"></div>
+      <div class="flex items-center gap-2 text-gray-400 text-sm" id="step2-indicator" style="font-family:var(--font-main)">
+        <div class="w-7 h-7 rounded-full bg-gray-200 text-gray-400 flex items-center justify-center text-xs font-bold" id="step2-dot">2</div>
+        <span class="hidden sm:inline">Foto</span>
+      </div>
+      <div class="flex-1 h-0.5 bg-gray-200 rounded"></div>
+      <div class="flex items-center gap-2 text-gray-400 text-sm" id="step3-indicator" style="font-family:var(--font-main)">
+        <div class="w-7 h-7 rounded-full bg-gray-200 text-gray-400 flex items-center justify-center text-xs font-bold" id="step3-dot">3</div>
+        <span class="hidden sm:inline">Kirim</span>
+      </div>
+    </div>
+
+    <div class="cc-card animate-fade-up" style="animation-delay:.1s">
+      <div class="cc-card-body p-8">
+        <form id="reportForm">
+
+          <!-- STEP 1: Detail Laporan -->
+          <div id="step1">
+            <h2 class="font-bold text-lg mb-6" style="font-family:var(--font-main)">Detail Laporan</h2>
+
+            <div class="cc-form-group">
+              <label class="cc-label">Judul Laporan <span class="text-red-500">*</span></label>
+              <input type="text" id="judul" class="cc-input" placeholder="Contoh: Lampu jalan mati di Jl. Sudirman" required>
+            </div>
+
+            <div class="cc-form-group">
+              <label class="cc-label">Kategori <span class="text-red-500">*</span></label>
+              <select id="kategori" class="cc-select" required>
+                <option value="">Pilih Kategori...</option>
+                <option value="street-lighting">💡 Penerangan Jalan</option>
+                <option value="waste">🗑️ Sampah & Kebersihan</option>
+                <option value="water">🚰 Air & Drainase</option>
+                <option value="roads">🛣️ Jalan & Infrastruktur</option>
+                <option value="safety">🛡️ Keamanan Publik</option>
+                <option value="parks">🌳 Taman & Lingkungan</option>
+                <option value="other">📋 Lainnya</option>
+              </select>
+            </div>
+
+            <div class="cc-form-group">
+              <label class="cc-label">Deskripsi Masalah <span class="text-red-500">*</span></label>
+              <textarea id="deskripsi" class="cc-textarea" placeholder="Jelaskan secara detail: lokasi spesifik, kapan terjadi, seberapa parah masalahnya..." required></textarea>
+              <p class="text-xs text-gray-400 mt-1" id="char-count">0 / 500 karakter</p>
+            </div>
+
+            <div class="cc-form-group">
+              <label class="cc-label">Lokasi</label>
+              <div class="cc-input-icon">
+                <span class="cc-input-icon-prefix"><i class="fas fa-map-marker-alt text-emerald-500"></i></span>
+                <input type="text" id="lokasi" class="cc-input" placeholder="Contoh: Jl. Sudirman No. 10, Jakarta Pusat">
+              </div>
+              <button type="button" onclick="getLocation()"
+                class="mt-2 cc-btn cc-btn-ghost cc-btn-sm">
+                <i class="fas fa-crosshairs"></i> Gunakan Lokasi GPS
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Upload Foto -->
+          <div id="step2" class="hide">
+            <h2 class="font-bold text-lg mb-2" style="font-family:var(--font-main)">Foto Bukti</h2>
+            <p class="text-sm text-gray-400 mb-6">Tambahkan foto untuk memperkuat laporan kamu (opsional)</p>
+
+            <div class="flex gap-4 mb-6">
+              <!-- Kamera langsung -->
+              <button type="button" onclick="openCamera()"
+                class="flex-1 cc-upload-zone flex flex-col items-center justify-center gap-3 py-8">
+                <div class="cc-upload-icon">
+                  <i class="fas fa-camera text-emerald-600 text-2xl"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-sm" style="font-family:var(--font-main)">Ambil Foto</p>
+                  <p class="text-xs text-gray-400 mt-1">Buka kamera langsung</p>
+                </div>
+              </button>
+
+              <!-- Galeri -->
+              <label class="flex-1 cc-upload-zone flex flex-col items-center justify-center gap-3 py-8 cursor-pointer">
+                <div class="cc-upload-icon">
+                  <i class="fas fa-images text-emerald-600 text-2xl"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-sm" style="font-family:var(--font-main)">Pilih Galeri</p>
+                  <p class="text-xs text-gray-400 mt-1">Browse dari perangkat</p>
+                </div>
+                <input type="file" id="galleryInput" accept="image/*" multiple class="hidden">
+              </label>
+            </div>
+
+            <!-- Drop zone -->
+            <div id="dropzone"
+              class="cc-upload-zone text-center py-8 mb-4"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleDrop(event)">
+              <i class="fas fa-cloud-upload-alt text-3xl text-gray-300 mb-2"></i>
+              <p class="text-sm text-gray-400">Atau drag & drop foto di sini</p>
+            </div>
+
+            <!-- Photo Preview -->
+            <div id="preview-container" class="cc-photo-preview"></div>
+
+            <p class="text-xs text-gray-400 mt-3">
+              <i class="fas fa-info-circle"></i> Maksimal 5 foto, masing-masing max 10MB
+            </p>
+          </div>
+
+          <!-- STEP 3: Review & Submit -->
+          <div id="step3" class="hide">
+            <h2 class="font-bold text-lg mb-6" style="font-family:var(--font-main)">Review Laporan</h2>
+
+            <div class="bg-gray-50 rounded-2xl p-5 space-y-4 mb-6">
+              <div class="flex gap-3">
+                <span class="text-gray-400 text-sm w-28 shrink-0">Judul</span>
+                <span class="font-semibold text-sm" id="review-judul"></span>
+              </div>
+              <div class="flex gap-3">
+                <span class="text-gray-400 text-sm w-28 shrink-0">Kategori</span>
+                <span class="text-sm" id="review-kategori"></span>
+              </div>
+              <div class="flex gap-3">
+                <span class="text-gray-400 text-sm w-28 shrink-0">Lokasi</span>
+                <span class="text-sm" id="review-lokasi"></span>
+              </div>
+              <div class="flex gap-3">
+                <span class="text-gray-400 text-sm w-28 shrink-0">Deskripsi</span>
+                <span class="text-sm text-gray-600" id="review-deskripsi"></span>
+              </div>
+              <div class="flex gap-3">
+                <span class="text-gray-400 text-sm w-28 shrink-0">Foto</span>
+                <span class="text-sm" id="review-foto"></span>
+              </div>
+            </div>
+
+            <!-- Upload Progress -->
+            <div id="upload-progress" class="hide mb-4">
+              <div class="flex items-center justify-between text-sm mb-2">
+                <span class="text-gray-600" id="progress-label">Mengupload foto...</span>
+                <span class="text-emerald-600 font-semibold" id="progress-pct">0%</span>
+              </div>
+              <div class="cc-progress">
+                <div class="cc-progress-bar" id="progress-bar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex gap-3 pt-6 border-t border-gray-100 mt-6">
+            <button type="button" id="btn-prev" onclick="prevStep()" class="cc-btn cc-btn-ghost hide">
+              <i class="fas fa-arrow-left"></i> Sebelumnya
+            </button>
+            <div class="flex-1"></div>
+            <button type="button" id="btn-next" onclick="nextStep()" class="cc-btn cc-btn-primary">
+              Selanjutnya <i class="fas fa-arrow-right"></i>
+            </button>
+            <button type="submit" id="btn-submit" class="cc-btn cc-btn-primary hide">
+              <i class="fas fa-paper-plane"></i> Kirim Laporan
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- CAMERA MODAL -->
+<div id="camera-modal" class="cc-modal-backdrop hide">
+  <div class="cc-modal" style="max-width:580px">
+    <div class="cc-modal-header">
+      <span><i class="fas fa-camera text-emerald-500 mr-2"></i> Ambil Foto</span>
+      <button onclick="closeCamera()" class="w-8 h-8 flex items-center justify-center rounded-lg bg-gray-100 hover:bg-gray-200 transition text-gray-500">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+    </div>
+    <div class="cc-modal-body">
+      <video id="cc-video" autoplay playsinline muted class="w-full rounded-xl mb-4"></video>
+      <canvas id="cc-canvas"></canvas>
+
+      <div id="cam-error" class="hide bg-red-50 text-red-600 rounded-xl p-4 text-sm mb-4">
+        <i class="fas fa-exclamation-triangle mr-2"></i>
+        <span id="cam-error-msg">Kamera tidak dapat diakses.</span>
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="capturePhoto()" id="capture-btn"
+          class="cc-btn cc-btn-primary flex-1">
+          <i class="fas fa-circle text-red-300"></i> Ambil Foto
+        </button>
+        <!-- Fallback untuk perangkat yang tidak support getUserMedia -->
+        <label class="cc-btn cc-btn-ghost flex-1 cursor-pointer">
+          <i class="fas fa-folder-open"></i> Pilih File
+          <input type="file" id="cameraFallback" accept="image/*" capture="environment" class="hidden">
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cc-toast-container"></div>
+
+<script src="../js/ui.js"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/report.js"></script>
+<script>
+  let currentStep  = 1;
+  let selectedFiles = [];
+  let videoStream   = null;
+
+  // ── Char counter ─────────────────────────────────────────────────────────
+  document.getElementById('deskripsi').addEventListener('input', function() {
+    document.getElementById('char-count').textContent = `${this.value.length} / 500 karakter`;
+  });
+
+  // ── Gallery input ─────────────────────────────────────────────────────────
+  document.getElementById('galleryInput').addEventListener('change', function(e) {
+    addFiles(Array.from(e.target.files));
+  });
+  document.getElementById('cameraFallback').addEventListener('change', function(e) {
+    addFiles(Array.from(e.target.files));
+    closeCamera();
+  });
+
+  // ── Drag & Drop ───────────────────────────────────────────────────────────
+  function handleDragOver(e) {
+    e.preventDefault();
+    document.getElementById('dropzone').classList.add('dragover');
+  }
+  function handleDragLeave(e) {
+    document.getElementById('dropzone').classList.remove('dragover');
+  }
+  function handleDrop(e) {
+    e.preventDefault();
+    document.getElementById('dropzone').classList.remove('dragover');
+    addFiles(Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/')));
+  }
+
+  // ── Add files & preview ───────────────────────────────────────────────────
+  function addFiles(files) {
+    const remaining = 5 - selectedFiles.length;
+    if (remaining <= 0) { showToast('Maksimal 5 foto.', 'warning'); return; }
+    files = files.slice(0, remaining);
+    selectedFiles = [...selectedFiles, ...files];
+    renderPreviews();
+  }
+
+  function renderPreviews() {
+    const container = document.getElementById('preview-container');
+    container.innerHTML = '';
+    selectedFiles.forEach((file, i) => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const div = document.createElement('div');
+        div.className = 'cc-photo-item';
+        div.innerHTML = `
+          <img src="${e.target.result}" alt="Preview ${i+1}">
+          <button class="cc-photo-remove" onclick="removePhoto(${i})" title="Hapus foto">
+            <i class="fas fa-times" style="font-size:.55rem"></i>
+          </button>
+        `;
+        container.appendChild(div);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function removePhoto(i) {
+    selectedFiles.splice(i, 1);
+    renderPreviews();
+  }
+
+  // ── Camera ────────────────────────────────────────────────────────────────
+  async function openCamera() {
+    document.getElementById('camera-modal').classList.remove('hide');
+    document.getElementById('cam-error').classList.add('hide');
+    document.getElementById('capture-btn').disabled = false;
+
+    try {
+      const constraints = {
+        video: {
+          facingMode: { ideal: 'environment' },
+          width:  { ideal: 1280 },
+          height: { ideal: 720 }
+        }
+      };
+      videoStream = await navigator.mediaDevices.getUserMedia(constraints);
+      document.getElementById('cc-video').srcObject = videoStream;
+    } catch (err) {
+      const errEl = document.getElementById('cam-error');
+      errEl.classList.remove('hide');
+      document.getElementById('cam-error-msg').textContent =
+        err.name === 'NotAllowedError'
+          ? 'Izin kamera ditolak. Gunakan tombol "Pilih File" di bawah.'
+          : `Kamera tidak tersedia: ${err.message}`;
+      document.getElementById('capture-btn').disabled = true;
+    }
+  }
+
+  function closeCamera() {
+    if (videoStream) {
+      videoStream.getTracks().forEach(t => t.stop());
+      videoStream = null;
+    }
+    document.getElementById('cc-video').srcObject = null;
+    document.getElementById('camera-modal').classList.add('hide');
+  }
+
+  function capturePhoto() {
+    const video  = document.getElementById('cc-video');
+    const canvas = document.getElementById('cc-canvas');
+    canvas.width  = video.videoWidth  || 1280;
+    canvas.height = video.videoHeight || 720;
+    canvas.getContext('2d').drawImage(video, 0, 0);
+
+    canvas.toBlob(blob => {
+      if (!blob) { showToast('Gagal mengambil foto.', 'error'); return; }
+      const file = new File([blob], `foto_${Date.now()}.jpg`, { type: 'image/jpeg' });
+      addFiles([file]);
+      showToast('Foto berhasil diambil!', 'success');
+      closeCamera();
+    }, 'image/jpeg', 0.92);
+  }
+
+  // ── GPS ───────────────────────────────────────────────────────────────────
+  function getLocation() {
+    if (!navigator.geolocation) { showToast('GPS tidak didukung browser ini.', 'warning'); return; }
+    showToast('Mencari lokasi...', 'info', 2000);
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        const { latitude: lat, longitude: lng } = pos.coords;
+        document.getElementById('lokasi').value = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+        showToast('Lokasi GPS berhasil didapatkan!', 'success');
+      },
+      err => showToast('Gagal mendapatkan lokasi GPS.', 'error')
+    );
+  }
+
+  // ── Steps ─────────────────────────────────────────────────────────────────
+  function updateStepUI() {
+    [1,2,3].forEach(s => {
+      document.getElementById(`step${s}`).classList.toggle('hide', s !== currentStep);
+    });
+
+    document.getElementById('btn-prev').classList.toggle('hide', currentStep === 1);
+    document.getElementById('btn-next').classList.toggle('hide', currentStep === 3);
+    document.getElementById('btn-submit').classList.toggle('hide', currentStep !== 3);
+
+    // Update step indicators
+    [2,3].forEach(s => {
+      const dot = document.getElementById(`step${s}-dot`);
+      if (s <= currentStep) {
+        dot.classList.replace('bg-gray-200','bg-emerald-600');
+        dot.classList.replace('text-gray-400','text-white');
+      } else {
+        dot.classList.replace('bg-emerald-600','bg-gray-200');
+        dot.classList.replace('text-white','text-gray-400');
+      }
+    });
+  }
+
+  function nextStep() {
+    if (currentStep === 1) {
+      const judul = document.getElementById('judul').value.trim();
+      const kat   = document.getElementById('kategori').value;
+      const desk  = document.getElementById('deskripsi').value.trim();
+      if (!judul) { showToast('Judul tidak boleh kosong.', 'warning'); return; }
+      if (!kat)   { showToast('Pilih kategori laporan.', 'warning');   return; }
+      if (!desk)  { showToast('Deskripsi tidak boleh kosong.', 'warning'); return; }
+    }
+    if (currentStep === 2) {
+      // Populate review
+      document.getElementById('review-judul').textContent    = document.getElementById('judul').value;
+      document.getElementById('review-kategori').textContent = document.getElementById('kategori').selectedOptions[0]?.text || '-';
+      document.getElementById('review-lokasi').textContent   = document.getElementById('lokasi').value || 'Tidak ditentukan';
+      document.getElementById('review-deskripsi').textContent= document.getElementById('deskripsi').value;
+      document.getElementById('review-foto').textContent     = selectedFiles.length > 0 ? `${selectedFiles.length} foto` : 'Tidak ada foto';
+    }
+    currentStep = Math.min(3, currentStep + 1);
+    updateStepUI();
+  }
+
+  function prevStep() {
+    currentStep = Math.max(1, currentStep - 1);
+    updateStepUI();
+  }
+
+  // ── Submit ────────────────────────────────────────────────────────────────
+  document.getElementById('reportForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const btn  = document.getElementById('btn-submit');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="cc-spinner"></span> Mengirim...';
+
+    const progressEl = document.getElementById('upload-progress');
+    progressEl.classList.remove('hide');
+
+    try {
+      const userId = localStorage.getItem('userId') || 'anon';
+      const judul     = document.getElementById('judul').value.trim();
+      const deskripsi = document.getElementById('deskripsi').value.trim();
+      const kategori  = document.getElementById('kategori').value;
+      const lokasi    = document.getElementById('lokasi').value.trim();
+
+      // Coba Supabase submit
+      const supabaseReady = window.CC && window.CC.submitReport &&
+        typeof SUPABASE_URL !== 'undefined' && !SUPABASE_URL.includes('YOUR_PROJECT');
+
+      if (supabaseReady) {
+        setProgress(30, 'Mengupload foto...');
+        await CC.submitReport({ judul, deskripsi, kategori, lokasi, files: selectedFiles, userId });
+        setProgress(100, 'Selesai!');
+      } else {
+        // Simulasi
+        await simulateProgress();
+        const reports = JSON.parse(localStorage.getItem('reports') || '[]');
+        reports.unshift({
+          id:        Date.now(),
+          judul, deskripsi, kategori, lokasi,
+          status:    'pending',
+          created_at: new Date().toISOString()
+        });
+        localStorage.setItem('reports', JSON.stringify(reports));
+      }
+
+      showToast('Laporan berhasil dikirim! ✅', 'success');
+      setTimeout(() => window.location.href = 'laporan-saya.html', 1200);
+
+    } catch (err) {
+      showToast('Gagal mengirim laporan: ' + (err.message || 'Error tidak diketahui'), 'error');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Laporan';
+    }
+  });
+
+  function setProgress(pct, label) {
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent = pct + '%';
+    document.getElementById('progress-label').textContent = label;
+  }
+
+  function simulateProgress() {
+    return new Promise(resolve => {
+      let p = 0;
+      const iv = setInterval(() => {
+        p += Math.random() * 25;
+        if (p >= 100) { p = 100; clearInterval(iv); setTimeout(resolve, 300); }
+        setProgress(Math.round(p), p < 100 ? 'Menyimpan laporan...' : 'Selesai!');
+      }, 300);
+    });
+  }
+</script>
+</body>
+</html>

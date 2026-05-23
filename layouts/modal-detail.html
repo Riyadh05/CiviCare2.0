@@ -1,0 +1,35 @@
+<!-- layouts/modal-detail.html -->
+<div id="modal-detail" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-[100]">
+  <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl w-full max-w-2xl mx-4 overflow-hidden">
+    <div class="px-8 py-5 border-b dark:border-gray-700 flex justify-between items-center">
+      <h3 class="text-xl font-semibold" id="modal-judul">Detail Laporan</h3>
+      <button onclick="closeModal()" class="text-3xl text-gray-400 hover:text-gray-600">×</button>
+    </div>
+    
+    <div class="p-8 space-y-6">
+      <div>
+        <p class="text-sm text-gray-500">Deskripsi</p>
+        <p id="modal-deskripsi" class="text-gray-700 dark:text-gray-300"></p>
+      </div>
+      <div class="grid grid-cols-2 gap-6">
+        <div>
+          <p class="text-sm text-gray-500">Lokasi</p>
+          <p id="modal-lokasi" class="font-medium"></p>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Tanggal</p>
+          <p id="modal-tanggal" class="font-medium"></p>
+        </div>
+      </div>
+      <div>
+        <p class="text-sm text-gray-500">Status</p>
+        <span id="modal-status" class="px-5 py-2 rounded-full text-sm"></span>
+      </div>
+    </div>
+
+    <div class="px-8 py-6 bg-gray-50 dark:bg-gray-900 border-t dark:border-gray-700 flex justify-end gap-3">
+      <button onclick="closeModal()" class="px-6 py-3 border rounded-2xl">Tutup</button>
+      <button onclick="updateStatusFromModal()" class="px-6 py-3 bg-teal-600 text-white rounded-2xl">Update Status</button>
+    </div>
+  </div>
+</div>

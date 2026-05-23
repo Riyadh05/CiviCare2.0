@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen User - CiviCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <div id="navbar"></div>
+  <div id="sidebar"></div>
+
+  <div class="flex-1 ml-64 pt-20 p-8">
+    <h2 class="text-3xl font-semibold mb-8">Manajemen Pengguna</h2>
+
+    <div class="bg-white rounded-3xl shadow overflow-hidden">
+      <table class="w-full">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="py-5 px-8 text-left">Nama</th>
+            <th class="py-5 px-8 text-left">Email / No. HP</th>
+            <th class="py-5 px-8 text-left">Tanggal Daftar</th>
+            <th class="py-5 px-8 text-center">Status</th>
+            <th class="py-5 px-8 text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="user-table" class="divide-y">
+          <!-- Diisi oleh JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    fetch('../layouts/navbar.html').then(res => res.text()).then(data => document.getElementById('navbar').innerHTML = data);
+    fetch('../layouts/sidebar-admin.html').then(res => res.text()).then(data => document.getElementById('sidebar').innerHTML = data);
+
+    if (!localStorage.getItem('isLoggedIn') || localStorage.getItem('role') !== 'admin') {
+      window.location.href = '../index.html';
+    }
+
+    const users = [
+      { nama: "Budi Santoso", kontak: "budi@gmail.com", daftar: "05 Mar 2026", status: "Aktif" },
+      { nama: "Siti Aminah", kontak: "081234567890", daftar: "12 Feb 2026", status: "Aktif" },
+      { nama: "Ahmad Fauzi", kontak: "ahmad.f@gmail.com", daftar: "20 Jan 2026", status: "Nonaktif" }
+    ];
+
+    let html = '';
+    users.forEach(user => {
+      html += `
+        <tr class="hover:bg-gray-50">
+          <td class="py-5 px-8">${user.nama}</td>
+          <td class="py-5 px-8">${user.kontak}</td>
+          <td class="py-5 px-8">${user.daftar}</td>
+          <td class="py-5 px-8 text-center">
+            <span class="px-4 py-1 rounded-full text-sm ${user.status === 'Aktif' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'}">
+              ${user.status}
+            </span>
+          </td>
+          <td class="py-5 px-8 text-center">
+            <button class="text-teal-600 hover:text-teal-700">Edit</button>
+          </td>
+        </tr>`;
+    });
+    document.getElementById('user-table').innerHTML = html;
+  </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — CiviCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="cc-login-bg">
+  <div class="cc-login-card">
+
+    <!-- Brand -->
+    <div class="text-center mb-8">
+      <a href="index.html" class="inline-flex items-center gap-2 mb-4 text-gray-400 hover:text-gray-600 text-sm transition">
+        <i class="fas fa-arrow-left text-xs"></i> Kembali ke Home
+      </a>
+      <h1 class="text-3xl font-extrabold text-emerald-600" style="font-family:var(--font-main)">CiviCare</h1>
+      <p class="text-gray-400 text-sm mt-1">Smart City Complaint System</p>
+    </div>
+
+    <!-- Tab -->
+    <div class="cc-tab-bar" id="tab-bar">
+      <div class="cc-tab active" id="tab-login" onclick="switchTab('login')">Masuk</div>
+      <div class="cc-tab" id="tab-signup" onclick="switchTab('signup')">Daftar</div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm" class="animate-fade-in">
+      <div class="cc-form-group">
+        <label class="cc-label">Email</label>
+        <div class="cc-input-icon">
+          <span class="cc-input-icon-prefix"><i class="fas fa-envelope"></i></span>
+          <input type="email" id="login-email" class="cc-input" placeholder="contoh@gmail.com" autocomplete="email">
+        </div>
+      </div>
+      <div class="cc-form-group">
+        <label class="cc-label">Password</label>
+        <div class="cc-input-icon">
+          <span class="cc-input-icon-prefix"><i class="fas fa-lock"></i></span>
+          <input type="password" id="login-password" class="cc-input" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" onclick="togglePw('login-password', this)"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 bg-transparent border-none cursor-pointer text-sm">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+      </div>
+      <div class="flex justify-end mb-5">
+        <a href="#" class="text-sm text-emerald-600 hover:underline">Lupa password?</a>
+      </div>
+      <button type="submit" id="login-btn" class="cc-btn cc-btn-primary w-full cc-btn-lg">
+        <i class="fas fa-sign-in-alt"></i> Masuk
+      </button>
+      <p class="text-center text-xs text-gray-400 mt-5">
+        Demo: email apa saja · ketik "admin" untuk role admin
+      </p>
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form id="signupForm" class="hide animate-fade-in">
+      <div class="cc-form-group">
+        <label class="cc-label">Nama Lengkap</label>
+        <div class="cc-input-icon">
+          <span class="cc-input-icon-prefix"><i class="fas fa-user"></i></span>
+          <input type="text" id="signup-name" class="cc-input" placeholder="Nama kamu">
+        </div>
+      </div>
+      <div class="cc-form-group">
+        <label class="cc-label">Email</label>
+        <div class="cc-input-icon">
+          <span class="cc-input-icon-prefix"><i class="fas fa-envelope"></i></span>
+          <input type="email" id="signup-email" class="cc-input" placeholder="contoh@gmail.com" autocomplete="email">
+        </div>
+      </div>
+      <div class="cc-form-group">
+        <label class="cc-label">Password</label>
+        <div class="cc-input-icon">
+          <span class="cc-input-icon-prefix"><i class="fas fa-lock"></i></span>
+          <input type="password" id="signup-password" class="cc-input" placeholder="Min. 8 karakter" autocomplete="new-password">
+          <button type="button" onclick="togglePw('signup-password', this)"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 bg-transparent border-none cursor-pointer text-sm">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+      </div>
+      <button type="submit" id="signup-btn" class="cc-btn cc-btn-primary w-full cc-btn-lg">
+        <i class="fas fa-user-plus"></i> Buat Akun
+      </button>
+    </form>
+
+    <!-- Supabase badge -->
+    <div class="text-center mt-6">
+      <span class="cc-supabase-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.003 7.51c.015.985 1.26 1.41 1.874.637l9.262-11.652c1.093-1.375.113-3.403-1.645-3.403h-9.58L11.9 1.036z"/></svg>
+        Powered by Supabase
+      </span>
+    </div>
+  </div>
+</div>
+
+<div id="cc-toast-container"></div>
+
+<script src="js/ui.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+  function switchTab(tab) {
+    const isLogin = tab === 'login';
+    document.getElementById('loginForm').classList.toggle('hide', !isLogin);
+    document.getElementById('signupForm').classList.toggle('hide', isLogin);
+    document.getElementById('tab-login').classList.toggle('active', isLogin);
+    document.getElementById('tab-signup').classList.toggle('active', !isLogin);
+  }
+
+  function togglePw(id, btn) {
+    const inp = document.getElementById(id);
+    const isText = inp.type === 'text';
+    inp.type = isText ? 'password' : 'text';
+    btn.innerHTML = isText ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+  }
+
+  function setLoading(btnId, loading) {
+    const btn = document.getElementById(btnId);
+    btn.disabled = loading;
+    btn.innerHTML = loading
+      ? '<span class="cc-spinner"></span> Memproses...'
+      : btn.dataset.orig;
+    if (!loading && !btn.dataset.orig) btn.dataset.orig = btn.innerHTML;
+  }
+
+  // Store original button texts
+  document.addEventListener('DOMContentLoaded', () => {
+    ['login-btn','signup-btn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.dataset.orig = el.innerHTML;
+    });
+  });
+
+  // LOGIN
+  document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const email    = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+
+    if (!email) { showToast('Masukkan email kamu.', 'warning'); return; }
+
+    setLoading('login-btn', true);
+
+    try {
+      // Coba Supabase login (jika sudah dikonfigurasi)
+      if (window.CC && window.CC.signIn && !SUPABASE_URL.includes('YOUR_PROJECT')) {
+        await CC.signIn(email, password);
+        showToast('Login berhasil! Selamat datang.', 'success');
+        setTimeout(() => {
+          const role = localStorage.getItem('role');
+          window.location.href = role === 'admin' ? 'admin/index.html' : 'user/index.html';
+        }, 800);
+        return;
+      }
+    } catch (err) {
+      // fallback ke simulasi jika Supabase belum dikonfigurasi
+    }
+
+    // ── Simulasi login (backward-compat) ──
+    const nama = email.toLowerCase().includes('admin') ? 'Admin Kota' : (email.split('@')[0] || 'User');
+    const role = email.toLowerCase().includes('admin') ? 'admin' : 'user';
+
+    localStorage.setItem('isLoggedIn', 'true');
+    localStorage.setItem('role',       role);
+    localStorage.setItem('nama',       nama);
+    localStorage.setItem('email',      email);
+
+    showToast(`Login berhasil sebagai ${role.toUpperCase()}!`, 'success');
+    setTimeout(() => {
+      window.location.href = role === 'admin' ? 'admin/index.html' : 'user/index.html';
+    }, 800);
+  });
+
+  // SIGN UP
+  document.getElementById('signupForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const name     = document.getElementById('signup-name').value.trim();
+    const email    = document.getElementById('signup-email').value.trim();
+    const password = document.getElementById('signup-password').value;
+
+    if (!name || !email || !password) { showToast('Lengkapi semua field.', 'warning'); return; }
+    if (password.length < 8) { showToast('Password minimal 8 karakter.', 'warning'); return; }
+
+    setLoading('signup-btn', true);
+
+    try {
+      if (window.CC && window.CC.signUp && !SUPABASE_URL.includes('YOUR_PROJECT')) {
+        await CC.signUp(email, password, name);
+        showToast('Akun dibuat! Cek email untuk verifikasi.', 'success');
+        setTimeout(() => switchTab('login'), 1500);
+        return;
+      }
+    } catch (err) {
+      showToast(err.message || 'Gagal membuat akun.', 'error');
+    } finally {
+      setLoading('signup-btn', false);
+    }
+
+    // Simulasi
+    localStorage.setItem('isLoggedIn', 'true');
+    localStorage.setItem('role',  'user');
+    localStorage.setItem('nama',  name);
+    localStorage.setItem('email', email);
+    showToast('Akun berhasil dibuat!', 'success');
+    setTimeout(() => window.location.href = 'user/index.html', 800);
+  });
+</script>
+</body>
+</html>

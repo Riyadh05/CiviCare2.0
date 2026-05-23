@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Saya - CiviCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- SIDEBAR -->
+  <div class="w-72 bg-emerald-600 text-white flex flex-col min-h-screen">
+    <div class="p-6">
+      <div class="flex items-center gap-3">
+        <div class="text-3xl"></div>
+        <div>
+          <h1 class="text-2xl font-bold">CiviCare</h1>
+          <p class="text-xs tracking-widest -mt-1">SMART CITY</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Info -->
+    <div class="px-6 py-4 flex items-center gap-3 border-t border-emerald-500">
+      <div class="w-10 h-10 bg-white text-emerald-600 rounded-full flex items-center justify-center font-bold text-xl">M</div>
+      <div>
+        <p id="user-name-sidebar" class="font-semibold"></p>
+        <p class="text-xs text-emerald-200">User</p>
+      </div>
+    </div>
+
+    <!-- Menu -->
+    <nav class="flex-1 px-3 py-4 space-y-1">
+      <a href="../index.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-home w-5"></i>
+        <span class="font-medium">Home</span>
+      </a>
+      <a href="index.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-tachometer-alt w-5"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="buat-laporan.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-plus-circle w-5"></i>
+        <span>Create Report</span>
+      </a>
+      <a href="laporan-saya.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-file-alt w-5"></i>
+        <span>My Report</span>
+      </a>
+      <a href="aktivitas.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-chart-line w-5"></i>
+        <span>My Activity</span>
+      </a>
+      <a href="peta-pengaduan.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-map-marker-alt w-5"></i>
+        <span>Complaint Map</span>
+      </a>
+      <a href="notifikasi.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-bell w-5"></i>
+        <span>Notifications</span>
+      </a>
+      <a href="profil.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl bg-emerald-500 font-medium">
+        <i class="fas fa-user w-5"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+    <!-- Logout -->
+    <div class="p-6 border-t border-emerald-500">
+      <a onclick="logout()" class="flex items-center gap-3 text-red-300 hover:text-red-200 transition cursor-pointer">
+        <i class="fas fa-arrow-right-from-bracket"></i>
+        <span class="font-medium">Logout</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-1 p-8">
+    <h1 class="text-3xl font-semibold mb-8">Profile</h1>
+
+    <div class="max-w-lg">
+      <div class="bg-white rounded-3xl shadow p-8">
+        
+        <!-- Foto Profil -->
+        <div class="flex flex-col items-center mb-10">
+          <div class="relative">
+            <div id="profile-avatar" 
+                 class="w-32 h-32 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-6xl font-bold border-4 border-white shadow">
+              👤
+            </div>
+            <!-- Tombol Edit Foto (opsional) -->
+            <button onclick="editFotoProfil()" 
+                    class="absolute bottom-2 right-2 bg-white shadow rounded-full w-9 h-9 flex items-center justify-center text-emerald-600 hover:bg-emerald-50">
+              <i class="fas fa-camera"></i>
+            </button>
+          </div>
+          <h3 id="nama-profil" class="mt-6 text-2xl font-semibold text-gray-800"></h3>
+          <p class="text-emerald-600 font-medium">Masyarakat Umum</p>
+        </div>
+
+        <!-- Informasi Profil -->
+        <div class="space-y-8">
+          <div>
+            <label class="block text-sm font-medium text-gray-500 mb-1">Email</label>
+            <p id="email-profil" class="font-medium text-gray-800">@example.com</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-500 mb-1">Nomor Telepon</label>
+            <p id="telpon-profil" class="font-medium text-gray-800">0812-3456-7890</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-500 mb-1">Alamat</label>
+            <p id="alamat-profil" class="font-medium text-gray-800">Jakarta Selatan, RT 05 RW 03, DKI Jakarta</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-500 mb-1">Bergabung Sejak</label>
+            <p class="font-medium text-gray-800">Maret 2026</p>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="mt-12 space-y-4">
+          <button onclick="editProfil()" 
+                  class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-3xl font-semibold transition flex items-center justify-center gap-2">
+            <i class="fas fa-edit"></i>
+            Edit Profil
+          </button>
+
+          <button onclick="logout()" 
+                  class="w-full bg-red-50 hover:bg-red-100 text-red-600 py-4 rounded-3xl font-semibold transition">
+            Keluar Akun
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ambil nama user dari localStorage
+    const nama = localStorage.getItem('nama') || 'Mohammad';
+    document.getElementById('user-name-sidebar').textContent = nama;
+    document.getElementById('nama-profil').textContent = nama;
+
+    // Cek login
+    if (!localStorage.getItem('isLoggedIn')) {
+      window.location.href = '../index.html';
+    }
+
+    // Contoh data statis (bisa diambil dari localStorage nanti)
+    document.getElementById('email-profil').textContent = localStorage.getItem('email') || "mohammad@example.com";
+    document.getElementById('telpon-profil').textContent = "0812-3456-7890";
+    document.getElementById('alamat-profil').textContent = "Jakarta Selatan, RT 05 RW 03, DKI Jakarta";
+
+    // Fungsi Edit Profil (placeholder)
+    function editProfil() {
+      alert("Fitur Edit Profil akan ditambahkan segera.\n\nSaat ini masih dalam pengembangan.");
+    }
+
+    function editFotoProfil() {
+      alert("Fitur ubah foto profil akan ditambahkan nanti.");
+    }
+
+    // Fungsi Logout
+    function logout() {
+      if (confirm("Yakin ingin keluar dari akun?")) {
+        localStorage.clear();
+        window.location.href = '../login.html';
+      }
+    }
+  </script>
+</body>
+</html>

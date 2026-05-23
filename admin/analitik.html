@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analitik - CiviCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <div id="navbar"></div>
+  <div id="sidebar"></div>
+
+  <div class="flex-1 ml-64 pt-20 p-8">
+    <h2 class="text-3xl font-semibold mb-8">Analitik Pengaduan</h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white p-6 rounded-3xl shadow">
+        <h3 class="font-semibold mb-4">Jumlah Laporan per Bulan</h3>
+        <canvas id="barChart"></canvas>
+      </div>
+      <div class="bg-white p-6 rounded-3xl shadow">
+        <h3 class="font-semibold mb-4">Distribusi Kategori</h3>
+        <canvas id="pieChart2"></canvas>
+      </div>
+    </div>
+
+    <div class="mt-8 bg-white rounded-3xl shadow p-6">
+      <h3 class="font-semibold mb-4">Ringkasan Statistik</h3>
+      <div class="grid grid-cols-3 gap-6 text-center">
+        <div>
+          <p class="text-4xl font-bold text-teal-600">1.284</p>
+          <p class="text-gray-600">Total Laporan Tahun Ini</p>
+        </div>
+        <div>
+          <p class="text-4xl font-bold text-orange-500">87%</p>
+          <p class="text-gray-600">Laporan Ditangani</p>
+        </div>
+        <div>
+          <p class="text-4xl font-bold text-green-600">4.2</p>
+          <p class="text-gray-600">Rata-rata Waktu Penanganan (Hari)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    fetch('../layouts/navbar.html').then(res => res.text()).then(data => document.getElementById('navbar').innerHTML = data);
+    fetch('../layouts/sidebar-admin.html').then(res => res.text()).then(data => document.getElementById('sidebar').innerHTML = data);
+
+    if (!localStorage.getItem('isLoggedIn') || localStorage.getItem('role') !== 'admin') {
+      window.location.href = '../index.html';
+    }
+
+    // Chart
+    new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr'],
+        datasets: [{ label: 'Jumlah Laporan', data: [120, 180, 210, 245], backgroundColor: '#14b8a6' }]
+      }
+    });
+
+    new Chart(document.getElementById('pieChart2'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Infrastruktur', 'Kebersihan', 'Pelayanan', 'Lalu Lintas', 'Lainnya'],
+        datasets: [{ data: [40, 25, 15, 12, 8], backgroundColor: ['#14b8a6', '#eab308', '#f43f5e', '#8b5cf6', '#6b7280'] }]
+      }
+    });
+  </script>
+</body>
+</html>

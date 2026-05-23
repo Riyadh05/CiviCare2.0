@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - CiviCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Navbar -->
+  <div id="navbar"></div>
+
+  <!-- Sidebar -->
+  <div id="sidebar"></div>
+
+  <!-- Main Content -->
+  <div class="flex-1 ml-64 pt-20 p-8">
+    <h2 class="text-3xl font-semibold mb-8">Dashboard Admin</h2>
+
+    <!-- Statistik -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+      <div class="bg-white p-6 rounded-3xl shadow">
+        <p class="text-gray-600">Total Laporan</p>
+        <p class="text-5xl font-bold text-teal-600 mt-3">248</p>
+      </div>
+      <div class="bg-white p-6 rounded-3xl shadow">
+        <p class="text-gray-600">Belum Ditangani</p>
+        <p class="text-5xl font-bold text-red-500 mt-3">37</p>
+      </div>
+      <div class="bg-white p-6 rounded-3xl shadow">
+        <p class="text-gray-600">Sedang Diproses</p>
+        <p class="text-5xl font-bold text-orange-500 mt-3">89</p>
+      </div>
+      <div class="bg-white p-6 rounded-3xl shadow">
+        <p class="text-gray-600">Selesai Hari Ini</p>
+        <p class="text-5xl font-bold text-green-600 mt-3">42</p>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white p-6 rounded-3xl shadow">
+        <h3 class="font-semibold mb-4">Tren Laporan 7 Hari Terakhir</h3>
+        <canvas id="trendChart" height="100"></canvas>
+      </div>
+      <div class="bg-white p-6 rounded-3xl shadow">
+        <h3 class="font-semibold mb-4">Kategori Pengaduan</h3>
+        <canvas id="pieChart" height="100"></canvas>
+      </div>
+    </div>
+
+    <!-- Tabel Laporan Terbaru -->
+    <div class="mt-10 bg-white rounded-3xl shadow overflow-hidden">
+      <div class="px-8 py-5 border-b flex justify-between items-center">
+        <h3 class="font-semibold">Laporan Terbaru</h3>
+        <a href="laporan-masuk.html" class="text-teal-600 hover:underline text-sm">Lihat Semua →</a>
+      </div>
+      <table class="w-full">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="py-4 px-8 text-left">Judul</th>
+            <th class="py-4 px-8 text-left">Pelapor</th>
+            <th class="py-4 px-8 text-left">Tanggal</th>
+            <th class="py-4 px-8 text-center">Status</th>
+          </tr>
+        </thead>
+        <tbody id="admin-laporan-table">
+          <!-- Diisi oleh JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Load Navbar & Sidebar
+    fetch('../layouts/navbar.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('navbar').innerHTML = data;
+        document.getElementById('user-name').textContent = localStorage.getItem('nama') || 'Admin Kota';
+        document.getElementById('user-role').textContent = 'Administrator';
+      });
+
+    fetch('../layouts/sidebar-admin.html')
+      .then(res => res.text())
+      .then(data => document.getElementById('sidebar').innerHTML = data);
+
+    // Cek login
+    if (!localStorage.getItem('isLoggedIn') || localStorage.getItem('role') !== 'admin') {
+      window.location.href = '../index.html';
+    }
+
+    // Chart.js Example
+    window.onload = function() {
+      new Chart(document.getElementById('trendChart'), {
+        type: 'line',
+        data: {
+          labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+          datasets: [{ label: 'Jumlah Laporan', data: [12, 19, 15, 25, 22, 30, 18], borderColor: '#14b8a6', tension: 0.4 }]
+        }
+      });
+
+      new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+          labels: ['Infrastruktur', 'Kebersihan', 'Pelayanan', 'Lalu Lintas'],
+          datasets: [{ data: [45, 30, 15, 10], backgroundColor: ['#14b8a6', '#eab308', '#f43f5e', '#8b5cf6'] }]
+        }
+      });
+    };
+  </script>
+</body>
+</html>

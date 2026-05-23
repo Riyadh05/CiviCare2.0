@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Pengaduan - CiviCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    #map {
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- SIDEBAR -->
+  <div class="w-72 bg-emerald-600 text-white flex flex-col min-h-screen">
+    <div class="p-6">
+      <div class="flex items-center gap-3">
+        <div class="text-3xl"></div>
+        <div>
+          <h1 class="text-2xl font-bold">CiviCare</h1>
+          <p class="text-xs tracking-widest -mt-1">SMART CITY</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Info -->
+    <div class="px-6 py-4 flex items-center gap-3 border-t border-emerald-500">
+      <div class="w-10 h-10 bg-white text-emerald-600 rounded-full flex items-center justify-center font-bold text-xl">M</div>
+      <div>
+        <p id="user-name-sidebar" class="font-semibold"></p>
+        <p class="text-xs text-emerald-200">User</p>
+      </div>
+    </div>
+
+    <!-- Menu -->
+    <nav class="flex-1 px-3 py-4 space-y-1">
+      <a href="../index.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-home w-5"></i>
+        <span class="font-medium">Home</span>
+      </a>
+      <a href="index.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-tachometer-alt w-5"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="buat-laporan.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-plus-circle w-5"></i>
+        <span>Create Report</span>
+      </a>
+      <a href="laporan-saya.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-file-alt w-5"></i>
+        <span>My Report</span>
+      </a>
+      <a href="aktivitas.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-chart-line w-5"></i>
+        <span>My Activity</span>
+      </a>
+      <a href="peta-pengaduan.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl bg-emerald-500 font-medium">
+        <i class="fas fa-map-marker-alt w-5"></i>
+        <span>Complaint Map</span>
+      </a>
+      <a href="notifikasi.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-bell w-5"></i>
+        <span>Notifications</span>
+      </a>
+      <a href="profil.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-user w-5"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+    <!-- Logout -->
+    <div class="p-6 border-t border-emerald-500">
+      <a onclick="logout()" class="flex items-center gap-3 text-red-300 hover:text-red-200 transition cursor-pointer">
+        <i class="fas fa-arrow-right-from-bracket"></i>
+        <span class="font-medium">Logout</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-1 p-8">
+    <div class="mb-8">
+      <h1 class="text-3xl font-semibold">Peta Pengaduan</h1>
+      <p class="text-gray-600 mt-1">Lihat lokasi pengaduan warga di sekitar Jakarta</p>
+    </div>
+
+    <!-- Map -->
+    <div id="map" class="w-full h-[640px]"></div>
+
+    <!-- Legend -->
+    <div class="mt-6 bg-white rounded-2xl p-6 shadow flex flex-wrap gap-8 text-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-5 h-5 bg-red-500 rounded-full"></div>
+        <span class="font-medium">Belum Ditangani</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-5 h-5 bg-amber-500 rounded-full"></div>
+        <span class="font-medium">Diproses</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-5 h-5 bg-green-500 rounded-full"></div>
+        <span class="font-medium">Selesai</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ambil nama user dari localStorage
+    const nama = localStorage.getItem('nama') || 'User';
+    document.getElementById('user-name-sidebar').textContent = nama;
+
+    // Cek login
+    if (!localStorage.getItem('isLoggedIn')) {
+      window.location.href = '../index.html';
+    }
+
+    // Inisialisasi Peta (Peta tetap seperti sebelumnya)
+    const map = L.map('map').setView([-6.2088, 106.8456], 13); // Jakarta
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Marker Contoh (sama seperti kode aslimu, tapi sedikit lebih rapi)
+    L.marker([-6.2000, 106.8500]).addTo(map)
+      .bindPopup(`
+        <b>Lampu Jalan Rusak</b><br>
+        <span class="text-sm">Status: <span class="text-amber-600 font-medium">Diproses</span></span>
+      `);
+
+    L.marker([-6.2200, 106.8300]).addTo(map)
+      .bindPopup(`
+        <b>Sampah Menumpuk</b><br>
+        <span class="text-sm">Status: <span class="text-green-600 font-medium">Selesai</span></span>
+      `);
+
+    L.marker([-6.1900, 106.8700]).addTo(map)
+      .bindPopup(`
+        <b>Banjir di Gang Sempit</b><br>
+        <span class="text-sm">Status: <span class="text-red-600 font-medium">Belum Ditangani</span></span>
+      `);
+
+    // Fungsi Logout
+    function logout() {
+      if (confirm("Yakin ingin logout?")) {
+        localStorage.clear();
+        window.location.href = '../login.html';
+      }
+    }
+
+    // Agar peta tetap responsif saat window di-resize
+    window.addEventListener('resize', () => {
+      map.invalidateSize();
+    });
+  </script>
+</body>
+</html>

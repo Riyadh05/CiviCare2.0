@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Report - CiviCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- SIDEBAR -->
+  <div class="w-72 bg-emerald-600 text-white flex flex-col min-h-screen">
+    <div class="p-6">
+      <div class="flex items-center gap-3">
+        <div class="text-3xl"></div>
+        <div>
+          <h1 class="text-2xl font-bold">CiviCare</h1>
+          <p class="text-xs tracking-widest -mt-1">SMART CITY</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Info -->
+    <div class="px-6 py-4 flex items-center gap-3 border-t border-emerald-500">
+      <div class="w-10 h-10 bg-white text-emerald-600 rounded-full flex items-center justify-center font-bold text-xl">M</div>
+      <div>
+        <p id="user-name-sidebar" class="font-semibold"></p>
+        <p class="text-xs text-emerald-200">User</p>
+      </div>
+    </div>
+
+    <!-- Menu -->
+    <nav class="flex-1 px-3 py-4 space-y-1">
+      <a href="../index.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-home w-5"></i>
+        <span class="font-medium">Home</span>
+      </a>
+      <a href="index.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-tachometer-alt w-5"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="buat-laporan.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-plus-circle w-5"></i>
+        <span>Create Report</span>
+      </a>
+      <a href="laporan-saya.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl bg-emerald-500 font-medium">
+        <i class="fas fa-file-alt w-5"></i>
+        <span>My Report</span>
+      </a>
+      <a href="aktivitas.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-chart-line w-5"></i>
+        <span>My Activity</span>
+      </a>
+      <a href="peta-pengaduan.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-map-marker-alt w-5"></i>
+        <span>Complaint Map</span>
+      </a>
+      <a href="notifikasi.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-bell w-5"></i>
+        <span>Notifications</span>
+      </a>
+      <a href="profil.html" class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-emerald-500 transition">
+        <i class="fas fa-user w-5"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+    <!-- Logout -->
+    <div class="p-6 border-t border-emerald-500">
+      <a onclick="logout()" class="flex items-center gap-3 text-red-300 hover:text-red-200 transition cursor-pointer">
+        <i class="fas fa-arrow-right-from-bracket"></i>
+        <span class="font-medium">Logout</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-1 p-8">
+    <h1 class="text-3xl font-semibold mb-2">Laporan Saya</h1>
+    <p class="text-gray-600 mb-8">Riwayat semua laporan yang telah kamu buat</p>
+
+    <div class="bg-white rounded-3xl shadow overflow-hidden">
+      <table class="w-full">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="py-5 px-8 text-left font-medium text-gray-700">No</th>
+            <th class="py-5 px-8 text-left font-medium text-gray-700">Judul Laporan</th>
+            <th class="py-5 px-8 text-left font-medium text-gray-700">Tanggal</th>
+            <th class="py-5 px-8 text-left font-medium text-gray-700">Kategori</th>
+            <th class="py-5 px-8 text-center font-medium text-gray-700">Status</th>
+            <th class="py-5 px-8 text-center font-medium text-gray-700">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="laporan-saya-table" class="divide-y divide-gray-100">
+          <!-- Data diisi oleh JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Ambil nama user dari localStorage
+    const nama = localStorage.getItem('nama') || 'User';
+    document.getElementById('user-name-sidebar').textContent = nama;
+
+    // Cek login
+    if (!localStorage.getItem('isLoggedIn')) {
+      window.location.href = '../index.html';
+    }
+
+    // Dummy Data Laporan
+    const dummyData = [
+      { 
+        no: 1, 
+        judul: "Lampu jalan rusak di depan rumah", 
+        tanggal: "12 Apr 2026", 
+        kategori: "Infrastruktur", 
+        status: "Selesai" 
+      },
+      { 
+        no: 2, 
+        judul: "Sampah menumpuk di pinggir sungai", 
+        tanggal: "10 Apr 2026", 
+        kategori: "Kebersihan", 
+        status: "Diproses" 
+      },
+      { 
+        no: 3, 
+        judul: "Banjir di gang sempit", 
+        tanggal: "08 Apr 2026", 
+        kategori: "Infrastruktur", 
+        status: "Belum Ditangani" 
+      },
+      { 
+        no: 4, 
+        judul: "Trotoar rusak di Jl. Sudirman", 
+        tanggal: "05 Apr 2026", 
+        kategori: "Jalan & Trotoar", 
+        status: "Diproses" 
+      }
+    ];
+
+    let html = '';
+    dummyData.forEach(item => {
+      let statusClass = '';
+      let statusTextClass = '';
+
+      if (item.status === "Selesai") {
+        statusClass = 'bg-green-100 text-green-700';
+      } else if (item.status === "Diproses") {
+        statusClass = 'bg-amber-100 text-amber-700';
+      } else {
+        statusClass = 'bg-red-100 text-red-700';
+      }
+
+      html += `
+        <tr class="hover:bg-gray-50 transition">
+          <td class="py-5 px-8 text-gray-600">${item.no}</td>
+          <td class="py-5 px-8 font-medium text-gray-800">${item.judul}</td>
+          <td class="py-5 px-8 text-gray-600">${item.tanggal}</td>
+          <td class="py-5 px-8 text-gray-600">${item.kategori}</td>
+          <td class="py-5 px-8 text-center">
+            <span class="px-4 py-1.5 rounded-full text-sm font-medium ${statusClass}">
+              ${item.status}
+            </span>
+          </td>
+          <td class="py-5 px-8 text-center">
+            <button onclick="lihatDetail(${item.no})" 
+                    class="text-emerald-600 hover:text-emerald-700 transition p-2">
+              <i class="fas fa-eye"></i>
+            </button>
+          </td>
+        </tr>`;
+    });
+
+    document.getElementById('laporan-saya-table').innerHTML = html;
+
+    // Fungsi Lihat Detail (bisa dikembangkan nanti)
+    function lihatDetail(no) {
+      alert(`Melihat detail laporan nomor ${no}...\n\nFitur ini akan dikembangkan lebih lanjut.`);
+      // Contoh: window.location.href = `detail-laporan.html?id=${no}`;
+    }
+
+    function logout() {
+      if (confirm("Yakin ingin logout?")) {
+        localStorage.clear();
+        window.location.href = '../login.html';
+      }
+    }
+  </script>
+</body>
+</html>

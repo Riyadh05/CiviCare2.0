@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Masuk - CiviCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <div id="navbar"></div>
+  <div id="sidebar"></div>
+
+  <div class="flex-1 ml-64 pt-20 p-8">
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-3xl font-semibold">Laporan Masuk</h2>
+      <div class="flex gap-3">
+        <select id="filter-status" class="px-4 py-2 border rounded-2xl focus:outline-none">
+          <option value="all">Semua Status</option>
+          <option value="baru">Baru</option>
+          <option value="diproses">Diproses</option>
+          <option value="selesai">Selesai</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow overflow-hidden">
+      <table class="w-full">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="py-5 px-8 text-left">ID</th>
+            <th class="py-5 px-8 text-left">Judul Laporan</th>
+            <th class="py-5 px-8 text-left">Pelapor</th>
+            <th class="py-5 px-8 text-left">Tanggal</th>
+            <th class="py-5 px-8 text-center">Status</th>
+            <th class="py-5 px-8 text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="laporan-masuk-table" class="divide-y">
+          <!-- Diisi oleh JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    fetch('../layouts/navbar.html').then(res => res.text()).then(data => document.getElementById('navbar').innerHTML = data);
+    fetch('../layouts/sidebar-admin.html').then(res => res.text()).then(data => document.getElementById('sidebar').innerHTML = data);
+
+    if (!localStorage.getItem('isLoggedIn') || localStorage.getItem('role') !== 'admin') {
+      window.location.href = '../index.html';
+    }
+
+    // Dummy Data Laporan
+    const laporanData = [
+      { id: "CC-001", judul: "Lampu jalan rusak di Jl. Sudirman", pelapor: "Budi Santoso", tanggal: "13 Apr 2026", status: "Baru" },
+      { id: "CC-002", judul: "Sampah menumpuk di depan pasar", pelapor: "Siti Aminah", tanggal: "12 Apr 2026", status: "Diproses" },
+      { id: "CC-003", judul: "Genangan air di gang 5", pelapor: "Ahmad Fauzi", tanggal: "11 Apr 2026", status: "Selesai" },
+      { id: "CC-004", judul: "Pohon tumbang menghalangi jalan", pelapor: "Dewi Lestari", tanggal: "10 Apr 2026", status: "Baru" }
+    ];
+
+    function renderTable(data) {
+      let html = '';
+      data.forEach(item => {
+        let statusClass = item.status === "Baru" ? "bg-red-100 text-red-700" :
+                         item.status === "Diproses" ? "bg-orange-100 text-orange-700" : "bg-green-100 text-green-700";
+
+        html += `
+          <tr class="hover:bg-gray-50">
+            <td class="py-5 px-8 font-mono">${item.id}</td>
+            <td class="py-5 px-8">${item.judul}</td>
+            <td class="py-5 px-8">${item.pelapor}</td>
+            <td class="py-5 px-8">${item.tanggal}</td>
+            <td class="py-5 px-8 text-center">
+              <span class="px-4 py-1 rounded-full text-sm ${statusClass}">${item.status}</span>
+            </td>
+            <td class="py-5 px-8 text-center">
+              <button onclick="lihatDetail('${item.id}')" class="text-teal-600 hover:text-teal-700 mr-4">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button onclick="updateStatus('${item.id}')" class="text-blue-600 hover:text-blue-700">
+                <i class="fas fa-edit"></i>
+              </button>
+            </td>
+          </tr>`;
+      });
+      document.getElementById('laporan-masuk-table').innerHTML = html;
+    }
+
+    renderTable(laporanData);
+
+    function lihatDetail(id) {
+      alert(`📋 Detail laporan ID: ${id}\n\nFitur ini akan dihubungkan ke database nanti.`);
+    }
+
+    function updateStatus(id) {
+      alert(`🔄 Update status untuk laporan ID: ${id}`);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!--
+  CiviCare — Sidebar User Component
+  Include via: <script>fetch('../layouts/sidebar-user.html').then(r=>r.text()).then(h=>document.getElementById('sidebar-placeholder').innerHTML=h)</script>
+  Atau copy-paste langsung ke halaman.
+  
+  Catatan: Tiap halaman user sudah include sidebar langsung (inline) untuk kompatibilitas.
+  File ini dipakai sebagai referensi/template.
+-->
+<aside class="cc-sidebar" id="cc-sidebar">
+  <!-- Brand -->
+  <div class="cc-sidebar-brand">
+    <h1>CiviCare</h1>
+    <p>SMART CITY</p>
+  </div>
+
+  <!-- User Info -->
+  <div class="cc-sidebar-user">
+    <div class="cc-avatar" data-user-initial>U</div>
+    <div class="min-w-0">
+      <p class="font-semibold text-sm text-white truncate" data-user-name>User</p>
+      <p class="text-xs opacity-60 text-white truncate" data-user-email>user@civicare.id</p>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="cc-sidebar-nav">
+    <a href="../index.html" class="cc-nav-link">
+      <i class="fas fa-home cc-nav-icon"></i><span>Home</span>
+    </a>
+    <a href="index.html" class="cc-nav-link">
+      <i class="fas fa-tachometer-alt cc-nav-icon"></i><span>Dashboard</span>
+    </a>
+    <a href="buat-laporan.html" class="cc-nav-link">
+      <i class="fas fa-plus-circle cc-nav-icon"></i><span>Buat Laporan</span>
+    </a>
+    <a href="laporan-saya.html" class="cc-nav-link">
+      <i class="fas fa-file-alt cc-nav-icon"></i><span>Laporan Saya</span>
+    </a>
+    <a href="aktivitas.html" class="cc-nav-link">
+      <i class="fas fa-chart-line cc-nav-icon"></i><span>Aktivitas</span>
+    </a>
+    <a href="peta-pengaduan.html" class="cc-nav-link">
+      <i class="fas fa-map-marker-alt cc-nav-icon"></i><span>Peta Pengaduan</span>
+    </a>
+    <a href="notifikasi.html" class="cc-nav-link">
+      <i class="fas fa-bell cc-nav-icon"></i><span>Notifikasi</span>
+    </a>
+    <a href="profil.html" class="cc-nav-link">
+      <i class="fas fa-user cc-nav-icon"></i><span>Profil</span>
+    </a>
+  </nav>
+
+  <!-- Footer -->
+  <div class="cc-sidebar-footer">
+    <button onclick="logout()" class="cc-logout-btn">
+      <i class="fas fa-sign-out-alt"></i><span>Keluar</span>
+    </button>
+  </div>
+</aside>
